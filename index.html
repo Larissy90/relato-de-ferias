@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartinha Digital - Relato de Férias</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f9f3e9, #fce4ec);
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #a24d7a;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        input, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-enviar {
+            background-color: #a24d7a;
+            color: white;
+        }
+
+        .btn-limpar {
+            background-color: #ff9999;
+            color: white;
+        }
+
+        .carta {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fffaf0;
+            border: 2px solid #deb887;
+            border-radius: 10px;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .assinatura {
+            margin-top: 20px;
+            text-align: right;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Relato de Férias</h1>
+    <div class="container">
+        <input type="text" id="nome" placeholder="Seu nome">
+        <textarea id="relato" rows="5" placeholder="Escreva seu relato das férias..."></textarea>
+        <br>
+        <button class="btn-enviar" onclick="enviarCarta()">Enviar</button>
+        <button class="btn-limpar" onclick="limparCampos()">Limpar</button>
+    </div>
+
+    <div id="resultado"></div>
+
+    <script>
+        function enviarCarta() {
+            const nome = document.getElementById("nome").value.trim();
+            const relato = document.getElementById("relato").value.trim();
+            const resultado = document.getElementById("resultado");
+
+            if (nome === "" || relato === "") {
+                alert("Por favor, preencha todos os campos antes de enviar!");
+                return;
+            }
+
+            resultado.innerHTML = `
+                <div class="carta">
+                    ${relato}
+                    <div class="assinatura">— ${nome}</div>
+                </div>
+            `;
+        }
+
+        function limparCampos() {
+            document.getElementById("nome").value = "";
+            document.getElementById("relato").value = "";
+            document.getElementById("resultado").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
